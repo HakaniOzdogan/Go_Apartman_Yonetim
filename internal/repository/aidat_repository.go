@@ -63,3 +63,7 @@ func (r *AidatRepository) CreateBulk(aidatlar []models.Aidat) error {
 func (r *AidatRepository) Update(aidat *models.Aidat) error {
 	return r.db.Save(aidat).Error
 }
+
+func (r *AidatRepository) Delete(id uint) error {
+	return r.db.Delete(&models.Aidat{}, id).Error
+}

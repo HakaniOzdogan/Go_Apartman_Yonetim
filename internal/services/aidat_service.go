@@ -127,3 +127,10 @@ func (s *AidatService) SetOdemeDurumu(id uint, odendiMi bool) (*models.Aidat, er
 	}
 	return aidat, nil
 }
+
+func (s *AidatService) DeleteAidat(id uint) error {
+	if _, err := s.GetAidatByID(id); err != nil {
+		return err
+	}
+	return s.repo.Delete(id)
+}

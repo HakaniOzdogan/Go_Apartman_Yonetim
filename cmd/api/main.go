@@ -10,6 +10,7 @@ import (
 	"apartman-yonetim/internal/repository"
 	"apartman-yonetim/internal/services"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
@@ -50,6 +51,12 @@ func main() {
 
 	router := gin.Default()
 	router.SetTrustedProxies(nil)
+	router.Use(cors.New(cors.Config{
+		AllowOrigins:     []string{cfg.FrontendOrigin},
+		AllowMethods:     []string{"GET", "POST", "PATCH", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+		AllowCredentials: true,
+	}))
 
 	router.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
@@ -77,6 +84,7 @@ func main() {
 		aidatYonetimi.POST("", aidatHandler.CreateAidat)
 		aidatYonetimi.POST("/topluca", aidatHandler.CreateAidatToplu)
 		aidatYonetimi.PATCH("/:id", aidatHandler.UpdateOdemeDurumu)
+		aidatYonetimi.DELETE("/:id", aidatHandler.DeleteAidat)
 	}
 
 	talepler := router.Group("/talepler", middleware.AuthRequired(cfg.JWTSecret))

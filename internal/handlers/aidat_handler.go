@@ -180,3 +180,22 @@ func (h *AidatHandler) UpdateOdemeDurumu(c *gin.Context) {
 
 	c.JSON(http.StatusOK, aidat)
 }
+
+func (h *AidatHandler) DeleteAidat(c *gin.Context) {
+	id, err := strconv.ParseUint(c.Param("id"), 10, 64)
+	if err != nil {
+		respondError(c, http.StatusBadRequest, "gecersiz id")
+		return
+	}
+
+	if err := h.service.DeleteAidat(uint(id)); err != nil {
+		if errors.Is(err, services.ErrAidatBulunamadi) {
+			respondError(c, http.StatusNotFound, err.Error())
+			return
+		}
+		respondError(c, http.StatusInternalServerError, "aidat silinemedi")
+		return
+	}
+
+	c.Status(http.StatusNoContent)
+}

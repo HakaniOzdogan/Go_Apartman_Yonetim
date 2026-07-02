@@ -22,6 +22,7 @@ Aidat tanımlama, listeleme ve ödeme durumu takibi. İleride WhatsApp'tan gelen
 - [x] `PATCH /aidatlar/:id` — admin ödendi/ödenmedi işaretleme, `odeme_tarihi` otomatik set/temizleniyor
 - [x] Filtreleme: `?donemAy=&donemYil=&odendiMi=` (herkes), `?daireId=` (sadece admin) — query string üzerinden
 - [x] Unique constraint (`daire_id, donem_ay, donem_yil`) ihlali yakalanıp `409 Conflict` + anlamlı mesaj olarak dönüyor (`isUniqueViolation`, Postgres `23505` kodu)
+- [x] `DELETE /aidatlar/:id` — yanlışlıkla oluşturulan bir aidat kaydının elle silinebilmesi (sadece admin) — WhatsApp/otomatik eşleştirme (Modül 07/08) ertelendiği için, aidat yönetiminin tamamen elle (oluştur/işaretle/sil) yapılabilmesi gerekiyordu
 
 ## Notlar / Kararlar
 
