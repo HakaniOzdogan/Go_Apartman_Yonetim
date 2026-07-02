@@ -8,7 +8,7 @@ Login, JWT üretimi/doğrulaması ve rol bazlı yetkilendirme (yönetici/sakin a
 
 ## Durum
 
-🔄 Devam ediyor — kod tarafı bitti, tek açık karar kaldı (aşağıda).
+✅ Tamamlandı — kullanıcı yönetimi (aşağıdaki açık karar) de dahil çözüldü.
 
 ## Bağımlılıklar
 
@@ -23,7 +23,7 @@ Login, JWT üretimi/doğrulaması ve rol bazlı yetkilendirme (yönetici/sakin a
 - [x] Rol bazlı middleware (`internal/middleware/role_middleware.go`) — `RequireRole("yonetici")` gibi kullanılıyor
 - [x] `GET /me` — giriş yapan kullanıcının kim olduğunu döner (auth middleware'in demo/gerçek kullanımı)
 - [x] Yardımcı araç: `cmd/hashgen` — bir şifre alıp bcrypt hash'i üreten CLI (manuel kullanıcı eklerken işe yarıyor)
-- [ ] **Karar bekliyor:** yeni sakin kullanıcıları kim oluşturuyor? Şimdilik `cmd/hashgen` ile hash üretip admin elle SQL'den ekliyor — ileride `POST /kullanicilar` (sadece admin) endpoint'i mi yazılacak, karar bekliyor.
+- [x] **Çözüldü:** `POST /kullanicilar` (admin) ile yeni kullanıcı oluşturma + `PATCH /kullanicilar/:id` (bilgi güncelleme) + `DELETE /kullanicilar/:id` + `PATCH /kullanicilar/:id/sifre-sifirla` (admin, eski şifre bilmeden sıfırlama) + `PATCH /me/sifre` (kullanıcının kendi eski şifresini doğrulayarak değiştirmesi). Frontend: `KullaniciYonetimiView.vue` (admin) + `App.vue`'da herkese açık "Şifre" diyaloğu. `internal/services/kullanici_service.go`, `internal/handlers/kullanici_handler.go`.
 
 ## Notlar / Kararlar
 

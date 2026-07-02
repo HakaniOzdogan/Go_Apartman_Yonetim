@@ -11,6 +11,7 @@ import InputText from 'primevue/inputtext'
 import Textarea from 'primevue/textarea'
 import Checkbox from 'primevue/checkbox'
 import Tag from 'primevue/tag'
+import Card from 'primevue/card'
 
 const router = useRouter()
 const toast = useToast()
@@ -54,6 +55,12 @@ function durumSeverity(durum) {
   return 'success'
 }
 
+function durumLabel(durum) {
+  if (durum === 'acik') return 'Açık'
+  if (durum === 'islemde') return 'İşlemde'
+  return 'Kapalı'
+}
+
 function goToDetail(talep) {
   router.push({ name: 'talep-detay', params: { id: talep.id } })
 }
@@ -61,38 +68,62 @@ function goToDetail(talep) {
 
 <template>
   <div>
-    <div class="header">
-      <h1>Talepler</h1>
+    <div class="page-header">
+      <div>
+        <h1>Talepler</h1>
+        <p class="subtitle">Tüm sakinlerin paylaştığı talep ve şikayetler.</p>
+      </div>
       <Button label="Yeni Talep" icon="pi pi-plus" @click="openCreateDialog" />
     </div>
 
-    <DataTable :value="talepler" :loading="isLoading" dataKey="id">
-      <Column field="baslik" header="Başlık" />
-      <Column header="Gönderen">
-        <template #body="{ data }">
-          {{ data.olusturanKullanici ? data.olusturanKullanici.adSoyad : 'Anonim' }}
-        </template>
-      </Column>
-      <Column header="Durum">
-        <template #body="{ data }">
-          <Tag :severity="durumSeverity(data.durum)" :value="data.durum" />
-        </template>
-      </Column>
-      <Column header="">
-        <template #body="{ data }">
-          <Button label="Detay" text size="small" @click="goToDetail(data)" />
-        </template>
-      </Column>
-    </DataTable>
+    <Card class="table-card">
+      <template #content>
+        <DataTable
+          :value="talepler"
+          :loading="isLoading"
+          dataKey="id"
+          stripedRows
+          paginator
+          :rows="10"
+          class="clickable-rows"
+          @row-click="(e) => goToDetail(e.data)"
+        >
+          <template #empty>
+            <div class="empty-state">
+              <span class="pi pi-comments empty-icon"></span>
+              <p>Henüz talep oluşturulmamış.</p>
+            </div>
+          </template>
+          <Column field="baslik" header="Başlık" />
+          <Column header="Gönderen">
+            <template #body="{ data }">
+              <span :class="{ 'anon-label': !data.olusturanKullanici }">
+                {{ data.olusturanKullanici ? data.olusturanKullanici.adSoyad : 'Anonim' }}
+              </span>
+            </template>
+          </Column>
+          <Column header="Durum">
+            <template #body="{ data }">
+              <Tag :severity="durumSeverity(data.durum)" :value="durumLabel(data.durum)" />
+            </template>
+          </Column>
+          <Column header="" style="width: 3rem">
+            <template #body>
+              <span class="pi pi-chevron-right row-arrow"></span>
+            </template>
+          </Column>
+        </DataTable>
+      </template>
+    </Card>
 
     <Dialog v-model:visible="isDialogVisible" modal header="Yeni Talep" style="width: 450px">
       <div class="form-field">
         <label for="baslik">Başlık</label>
-        <InputText id="baslik" v-model="form.baslik" />
+        <InputText id="baslik" v-model="form.baslik" fluid />
       </div>
       <div class="form-field">
         <label for="aciklama">Açıklama</label>
-        <Textarea id="aciklama" v-model="form.aciklama" rows="4" />
+        <Textarea id="aciklama" v-model="form.aciklama" rows="4" fluid />
       </div>
       <div class="form-field checkbox-field">
         <Checkbox v-model="form.isimGizli" inputId="isimGizli" binary />
@@ -100,7 +131,7 @@ function goToDetail(talep) {
       </div>
 
       <template #footer>
-        <Button label="Vazgeç" severity="secondary" @click="isDialogVisible = false" />
+        <Button label="Vazgeç" severity="secondary" text @click="isDialogVisible = false" />
         <Button label="Gönder" @click="saveTalep" />
       </template>
     </Dialog>
@@ -108,11 +139,30 @@ function goToDetail(talep) {
 </template>
 
 <style scoped>
-.header {
+.page-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+.subtitle {
+  color: var(--text-muted);
+  margin: 0;
+}
+.table-card {
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.clickable-rows :deep(.p-datatable-tbody > tr) {
+  cursor: pointer;
+}
+.anon-label {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.row-arrow {
+  color: var(--text-muted);
+  font-size: 0.8rem;
 }
 .form-field {
   display: flex;
@@ -124,5 +174,16 @@ function goToDetail(talep) {
   flex-direction: row;
   align-items: center;
   gap: 0.5rem;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 0;
+  color: var(--text-muted);
+}
+.empty-icon {
+  font-size: 1.8rem;
 }
 </style>

@@ -47,6 +47,9 @@ func main() {
 	duyuruService := services.NewDuyuruService(duyuruRepository)
 	duyuruHandler := handlers.NewDuyuruHandler(duyuruService)
 
+	kullaniciService := services.NewKullaniciService(kullaniciRepository)
+	kullaniciHandler := handlers.NewKullaniciHandler(kullaniciService)
+
 	gin.SetMode(cfg.GinMode)
 
 	router := gin.Default()
@@ -106,6 +109,17 @@ func main() {
 	{
 		duyuruYonetimi.POST("", duyuruHandler.CreateDuyuru)
 		duyuruYonetimi.DELETE("/:id", duyuruHandler.DeleteDuyuru)
+	}
+
+	router.PATCH("/me/sifre", middleware.AuthRequired(cfg.JWTSecret), kullaniciHandler.SifreDegistir)
+
+	kullaniciYonetimi := router.Group("/kullanicilar", middleware.AuthRequired(cfg.JWTSecret), middleware.RequireRole("yonetici"))
+	{
+		kullaniciYonetimi.GET("", kullaniciHandler.ListKullanicilar)
+		kullaniciYonetimi.POST("", kullaniciHandler.CreateKullanici)
+		kullaniciYonetimi.PATCH("/:id", kullaniciHandler.UpdateKullanici)
+		kullaniciYonetimi.DELETE("/:id", kullaniciHandler.DeleteKullanici)
+		kullaniciYonetimi.PATCH("/:id/sifre-sifirla", kullaniciHandler.AdminSifreSifirla)
 	}
 
 	router.Run(":8080")

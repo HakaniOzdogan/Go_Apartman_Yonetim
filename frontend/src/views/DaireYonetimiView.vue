@@ -9,6 +9,7 @@ import Button from 'primevue/button'
 import Dialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import InputNumber from 'primevue/inputnumber'
+import Card from 'primevue/card'
 
 const toast = useToast()
 const confirm = useConfirm()
@@ -88,22 +89,37 @@ function confirmDelete(daire) {
 
 <template>
   <div>
-    <div class="header">
-      <h1>Daireler</h1>
+    <div class="page-header">
+      <div>
+        <h1>Daireler</h1>
+        <p class="subtitle">Apartmandaki tüm dairelerin listesi.</p>
+      </div>
       <Button label="Yeni Daire" icon="pi pi-plus" @click="openCreateDialog" />
     </div>
 
-    <DataTable :value="daireler" :loading="isLoading" dataKey="id">
-      <Column field="daireNo" header="Daire No" />
-      <Column field="kat" header="Kat" />
-      <Column field="metrekare" header="Metrekare" />
-      <Column header="İşlemler">
-        <template #body="{ data }">
-          <Button icon="pi pi-pencil" text @click="openEditDialog(data)" />
-          <Button icon="pi pi-trash" text severity="danger" @click="confirmDelete(data)" />
-        </template>
-      </Column>
-    </DataTable>
+    <Card class="table-card">
+      <template #content>
+        <DataTable :value="daireler" :loading="isLoading" dataKey="id" stripedRows paginator :rows="10">
+          <template #empty>
+            <div class="empty-state">
+              <span class="pi pi-building empty-icon"></span>
+              <p>Henüz daire eklenmemiş.</p>
+            </div>
+          </template>
+          <Column field="daireNo" header="Daire No" />
+          <Column field="kat" header="Kat" />
+          <Column field="metrekare" header="Metrekare">
+            <template #body="{ data }">{{ data.metrekare ?? '—' }} m²</template>
+          </Column>
+          <Column header="" style="width: 100px">
+            <template #body="{ data }">
+              <Button icon="pi pi-pencil" text rounded @click="openEditDialog(data)" />
+              <Button icon="pi pi-trash" text rounded severity="danger" @click="confirmDelete(data)" />
+            </template>
+          </Column>
+        </DataTable>
+      </template>
+    </Card>
 
     <Dialog
       v-model:visible="isDialogVisible"
@@ -113,19 +129,19 @@ function confirmDelete(daire) {
     >
       <div class="form-field">
         <label for="daireNo">Daire No</label>
-        <InputText id="daireNo" v-model="form.daireNo" />
+        <InputText id="daireNo" v-model="form.daireNo" fluid />
       </div>
       <div class="form-field">
         <label for="kat">Kat</label>
-        <InputNumber inputId="kat" v-model="form.kat" :useGrouping="false" />
+        <InputNumber inputId="kat" v-model="form.kat" :useGrouping="false" fluid />
       </div>
       <div class="form-field">
         <label for="metrekare">Metrekare</label>
-        <InputNumber inputId="metrekare" v-model="form.metrekare" :useGrouping="false" />
+        <InputNumber inputId="metrekare" v-model="form.metrekare" :useGrouping="false" fluid />
       </div>
 
       <template #footer>
-        <Button label="Vazgeç" severity="secondary" @click="isDialogVisible = false" />
+        <Button label="Vazgeç" severity="secondary" text @click="isDialogVisible = false" />
         <Button label="Kaydet" @click="saveDaire" />
       </template>
     </Dialog>
@@ -133,16 +149,35 @@ function confirmDelete(daire) {
 </template>
 
 <style scoped>
-.header {
+.page-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+.subtitle {
+  color: var(--text-muted);
+  margin: 0;
+}
+.table-card {
+  border: 1px solid var(--border);
+  box-shadow: none;
 }
 .form-field {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
   margin-bottom: 1rem;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 0;
+  color: var(--text-muted);
+}
+.empty-icon {
+  font-size: 1.8rem;
 }
 </style>

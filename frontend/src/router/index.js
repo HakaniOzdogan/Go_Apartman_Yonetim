@@ -7,6 +7,7 @@ import AidatlarView from '../views/AidatlarView.vue'
 import TaleplerView from '../views/TaleplerView.vue'
 import TalepDetayView from '../views/TalepDetayView.vue'
 import DuyurularView from '../views/DuyurularView.vue'
+import KullaniciYonetimiView from '../views/KullaniciYonetimiView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -29,6 +30,12 @@ const router = createRouter({
       props: true,
     },
     { path: '/duyurular', name: 'duyurular', component: DuyurularView, meta: { requiresAuth: true } },
+    {
+      path: '/kullanicilar',
+      name: 'kullanicilar',
+      component: KullaniciYonetimiView,
+      meta: { requiresAuth: true, requiresRole: 'yonetici' },
+    },
   ],
 })
 

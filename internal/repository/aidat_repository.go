@@ -22,7 +22,7 @@ func NewAidatRepository(db *gorm.DB) *AidatRepository {
 }
 
 func (r *AidatRepository) FindAll(filter AidatFilter) ([]models.Aidat, error) {
-	query := r.db.Model(&models.Aidat{})
+	query := r.db.Model(&models.Aidat{}).Preload("Daire")
 
 	if filter.DaireID != nil {
 		query = query.Where("daire_id = ?", *filter.DaireID)
