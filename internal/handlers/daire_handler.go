@@ -19,7 +19,7 @@ func NewDaireHandler(service *services.DaireService) *DaireHandler {
 func (h *DaireHandler) ListDaireler(c *gin.Context) {
 	daireler, err := h.service.GetAllDaireler()
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "daireler getirilemedi"})
+		respondError(c, http.StatusInternalServerError, "daireler getirilemedi")
 		return
 	}
 

@@ -8,19 +8,19 @@ Diğer tüm modüllerin üzerine inşa edileceği ortak standartları kurmak: JS
 
 ## Durum
 
-☐ Yapılacak
+🔄 Devam ediyor — temel işler bitti, loglama kararı bekliyor.
 
 ## Bağımlılıklar
 
-Yok — mevcut `GET /daireler` endpoint'i üzerinden yapılabilir.
+Yok — mevcut `GET /daireler` endpoint'i üzerinden yapıldı.
 
 ## Yapılacaklar
 
-- [ ] Modellere `json` struct tag'leri ekle (şu an `ID`, `DaireNo` gibi PascalCase dönüyor, Vue tarafı camelCase bekleyecek)
-- [ ] Ortak hata response yapısı belirle (şu an handler'da elle `gin.H{"error": "..."}` yazılıyor, tutarlı bir yapıya taşınacak)
-- [ ] Gin'i `release` moduna alma stratejisi (şu an her başlatmada "running in debug mode" uyarısı çıkıyor, `.env` üzerinden `GIN_MODE` kontrolü eklenecek)
-- [ ] Trusted proxies uyarısını çözme (`router.SetTrustedProxies(...)`)
-- [ ] Loglama: Gin'in varsayılan logger'ı yeterli mi yoksa yapılandırılmış (structured) log mı istiyoruz — karar bekliyor
+- [x] Modellere `json` struct tag'leri ekle (camelCase) — `PasswordHash` alanına bilerek `json:"-"` konuldu, ilişki alanlarına `,omitempty`
+- [x] Ortak hata response yapısı (`internal/handlers/response.go` içinde paket-özel `respondError` helper'ı)
+- [x] Gin'i `release` moduna alma stratejisi — `.env`'deki `GIN_MODE` → `config.Load()` → `gin.SetMode(cfg.GinMode)` (main.go içinde elle çağrılıyor, çünkü Gin'in kendi otomatik env okuması bizim `godotenv.Load()`'umuzdan önce çalışıyor)
+- [x] Trusted proxies uyarısını çözme (`router.SetTrustedProxies(nil)`)
+- [ ] Loglama: Gin'in varsayılan logger'ı yeterli mi yoksa yapılandırılmış (structured) log mı istiyoruz — karar bekliyor, ileride gerekirse tekrar gündeme gelecek
 
 ## Notlar / Kararlar
 

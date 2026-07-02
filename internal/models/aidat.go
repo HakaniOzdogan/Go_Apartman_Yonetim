@@ -3,15 +3,15 @@ package models
 import "time"
 
 type Aidat struct {
-	ID          uint       `gorm:"primaryKey"`
-	DaireID     uint       `gorm:"column:daire_id;not null"`
-	Daire       Daire      `gorm:"foreignKey:DaireID"`
-	DonemAy     int        `gorm:"column:donem_ay;not null"`
-	DonemYil    int        `gorm:"column:donem_yil;not null"`
-	Tutar       float64    `gorm:"type:numeric(10,2);not null"`
-	OdendiMi    bool       `gorm:"column:odendi_mi;not null;default:false"`
-	OdemeTarihi *time.Time `gorm:"column:odeme_tarihi"`
-	CreatedAt   time.Time  `gorm:"column:created_at;not null"`
+	ID          uint       `gorm:"primaryKey" json:"id"`
+	DaireID     uint       `gorm:"column:daire_id;not null" json:"daireId"`
+	Daire       Daire      `gorm:"foreignKey:DaireID" json:"daire,omitempty"`
+	DonemAy     int        `gorm:"column:donem_ay;not null" json:"donemAy"`
+	DonemYil    int        `gorm:"column:donem_yil;not null" json:"donemYil"`
+	Tutar       float64    `gorm:"type:numeric(10,2);not null" json:"tutar"`
+	OdendiMi    bool       `gorm:"column:odendi_mi;not null;default:false" json:"odendiMi"`
+	OdemeTarihi *time.Time `gorm:"column:odeme_tarihi" json:"odemeTarihi"`
+	CreatedAt   time.Time  `gorm:"column:created_at;not null" json:"createdAt"`
 }
 
 func (Aidat) TableName() string {

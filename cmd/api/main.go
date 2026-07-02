@@ -28,7 +28,10 @@ func main() {
 	daireService := services.NewDaireService(daireRepository)
 	daireHandler := handlers.NewDaireHandler(daireService)
 
+	gin.SetMode(cfg.GinMode)
+
 	router := gin.Default()
+	router.SetTrustedProxies(nil)
 
 	router.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{

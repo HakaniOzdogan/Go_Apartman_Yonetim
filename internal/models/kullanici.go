@@ -8,13 +8,13 @@ const (
 )
 
 type Kullanici struct {
-	ID           uint   `gorm:"primaryKey"`
-	AdSoyad      string `gorm:"column:ad_soyad;size:100;not null"`
-	Username     string `gorm:"size:50;not null;unique"`
-	PasswordHash string `gorm:"column:password_hash;not null"`
-	Role         Rol    `gorm:"size:20;not null"`
-	DaireID      *uint  `gorm:"column:daire_id"`
-	Daire        *Daire `gorm:"foreignKey:DaireID"`
+	ID           uint   `gorm:"primaryKey" json:"id"`
+	AdSoyad      string `gorm:"column:ad_soyad;size:100;not null" json:"adSoyad"`
+	Username     string `gorm:"size:50;not null;unique" json:"username"`
+	PasswordHash string `gorm:"column:password_hash;not null" json:"-"`
+	Role         Rol    `gorm:"size:20;not null" json:"role"`
+	DaireID      *uint  `gorm:"column:daire_id" json:"daireId"`
+	Daire        *Daire `gorm:"foreignKey:DaireID" json:"daire,omitempty"`
 }
 
 func (Kullanici) TableName() string {
