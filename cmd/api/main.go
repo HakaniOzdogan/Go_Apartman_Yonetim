@@ -5,6 +5,9 @@ import (
 
 	"apartman-yonetim/internal/config"
 	"apartman-yonetim/internal/database"
+	"apartman-yonetim/internal/handlers"
+	"apartman-yonetim/internal/repository"
+	"apartman-yonetim/internal/services"
 
 	"github.com/gin-gonic/gin"
 )
@@ -21,6 +24,10 @@ func main() {
 		panic(err)
 	}
 
+	daireRepository := repository.NewDaireRepository(db)
+	daireService := services.NewDaireService(daireRepository)
+	daireHandler := handlers.NewDaireHandler(daireService)
+
 	router := gin.Default()
 
 	router.GET("/health", func(c *gin.Context) {
@@ -28,6 +35,8 @@ func main() {
 			"status": "ok",
 		})
 	})
+
+	router.GET("/daireler", daireHandler.ListDaireler)
 
 	router.Run(":8080")
 }
