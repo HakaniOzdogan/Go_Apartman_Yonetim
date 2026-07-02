@@ -10,8 +10,8 @@ Durum sembolleri: `☐ Yapılacak` / `🔄 Devam ediyor` / `✅ Tamamlandı`
 |---|---|---|---|---|
 | 1 | Backend Altyapı | 🔄 Devam ediyor (loglama kararı hariç bitti) | - | [01-backend-altyapi.md](01-backend-altyapi.md) |
 | 2 | Auth & Kullanıcı Yönetimi | 🔄 Devam ediyor (kod bitti, 1 karar açık) | 1 | [02-auth-kullanici.md](02-auth-kullanici.md) |
-| 3 | Daire Yönetimi | 🔄 Devam ediyor (listeleme hazır) | 2 | [03-daire-yonetimi.md](03-daire-yonetimi.md) |
-| 4 | Aidat Sistemi | ☐ Yapılacak | 2, 3 | [04-aidat-sistemi.md](04-aidat-sistemi.md) |
+| 3 | Daire Yönetimi | ✅ Tamamlandı | 2 | [03-daire-yonetimi.md](03-daire-yonetimi.md) |
+| 4 | Aidat Sistemi | ✅ Tamamlandı | 2, 3 | [04-aidat-sistemi.md](04-aidat-sistemi.md) |
 | 5 | Talep Sistemi | ☐ Yapılacak | 2, 3 | [05-talep-sistemi.md](05-talep-sistemi.md) |
 | 6 | Duyuru Sistemi | ☐ Yapılacak | 2 | [06-duyuru-sistemi.md](06-duyuru-sistemi.md) |
 | 7 | WhatsApp Entegrasyonu | ☐ Yapılacak | 4, 5 | [07-whatsapp-entegrasyonu.md](07-whatsapp-entegrasyonu.md) |

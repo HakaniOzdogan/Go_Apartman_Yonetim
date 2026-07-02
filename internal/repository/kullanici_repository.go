@@ -21,3 +21,11 @@ func (r *KullaniciRepository) FindByUsername(username string) (*models.Kullanici
 	}
 	return &kullanici, nil
 }
+
+func (r *KullaniciRepository) FindByID(id uint) (*models.Kullanici, error) {
+	var kullanici models.Kullanici
+	if err := r.db.First(&kullanici, id).Error; err != nil {
+		return nil, err
+	}
+	return &kullanici, nil
+}

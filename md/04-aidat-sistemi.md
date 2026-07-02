@@ -8,7 +8,7 @@ Aidat tanımlama, listeleme ve ödeme durumu takibi. İleride WhatsApp'tan gelen
 
 ## Durum
 
-☐ Yapılacak
+✅ Tamamlandı
 
 ## Bağımlılıklar
 
@@ -17,13 +17,14 @@ Aidat tanımlama, listeleme ve ödeme durumu takibi. İleride WhatsApp'tan gelen
 
 ## Yapılacaklar
 
-- [ ] Admin dönem bazlı aidat oluşturma (tek daire için veya tüm daireler için toplu)
-- [ ] `GET /aidatlar` — admin tüm aidatları görür, sakin sadece kendi dairesininkini görür
-- [ ] `PATCH /aidatlar/:id` — admin elle ödendi/ödenmedi işaretleme + `odeme_tarihi` set etme
-- [ ] Filtreleme: dönem (ay/yıl), daire, ödenme durumu
-- [ ] `aidatlar_daire_id_donem_ay_donem_yil_key` unique constraint'ini uygulama kodunda da öngörme (aynı daire+dönem için ikinci kayıt oluşturulmaya çalışılırsa anlamlı hata dönmeli)
+- [x] Admin dönem bazlı aidat oluşturma — tekil (`POST /aidatlar`) ve toplu, tüm dairelere (`POST /aidatlar/topluca`)
+- [x] `GET /aidatlar` — admin tüm aidatları görür (opsiyonel filtrelerle), sakin sadece kendi dairesininkini görür (`AidatService.GetAidatlarForUser` içindeki rol kuralı)
+- [x] `PATCH /aidatlar/:id` — admin ödendi/ödenmedi işaretleme, `odeme_tarihi` otomatik set/temizleniyor
+- [x] Filtreleme: `?donemAy=&donemYil=&odendiMi=` (herkes), `?daireId=` (sadece admin) — query string üzerinden
+- [x] Unique constraint (`daire_id, donem_ay, donem_yil`) ihlali yakalanıp `409 Conflict` + anlamlı mesaj olarak dönüyor (`isUniqueViolation`, Postgres `23505` kodu)
 
 ## Notlar / Kararlar
 
-- `Aidat.Tutar` alanı şu an `float64` (bkz. `internal/models/aidat.go`) — para hesaplarında ondalık hassasiyet sorunu çıkabilir. Bu modüle başlarken `shopspring/decimal`'e geçip geçmeyeceğimize karar verilecek.
-- Ödeme takibi şu an ayrı bir "Ödeme" tablosu değil, doğrudan `aidatlar.odendi_mi` + `odeme_tarihi` üzerinden. WhatsApp entegrasyonu geldiğinde bunun yeterli olup olmadığı 08 numaralı modülde tekrar değerlendirilecek.
+- **`Aidat.Tutar` artık `decimal.Decimal`** (`shopspring/decimal`), `float64` değil — para hassasiyeti için modül başında karar verildi. JSON'da string olarak görünüyor (`"tutar":"750"`) — Vue tarafı bunu yazarken hatırlanacak (bkz. [09-frontend-vue](09-frontend-vue.md)).
+- Ödeme takibi hâlâ ayrı bir "Ödeme" tablosu değil, doğrudan `aidatlar.odendi_mi` + `odeme_tarihi` üzerinden. WhatsApp entegrasyonu geldiğinde bunun yeterli olup olmadığı 08 numaralı modülde tekrar değerlendirilecek.
+- **Test sırasında bulunan ve düzeltilen bir hata:** `Aidat.Daire`, `Talep.Daire`, `Talep.OlusturanKullanici`, `TalepYorumu.Talep`, `TalepYorumu.Kullanici` alanları `json:"...,omitempty"` ile işaretliydi ama pointer olmadıkları için `omitempty` hiç çalışmıyordu (Go'nun `encoding/json`'ı düz struct'ları asla "boş" saymaz). Hepsi `*Daire`/`*Kullanici`/`*Talep` pointer'a çevrildi, artık ilişki preload edilmediğinde JSON'da hiç görünmüyorlar.

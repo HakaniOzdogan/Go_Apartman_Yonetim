@@ -8,7 +8,7 @@ Daireler üzerinde tam CRUD (create/read/update/delete). Diğer tüm modüller (
 
 ## Durum
 
-🔄 Devam ediyor — `GET /daireler` (listeleme) tamamlandı.
+✅ Tamamlandı
 
 ## Bağımlılıklar
 
@@ -16,13 +16,15 @@ Daireler üzerinde tam CRUD (create/read/update/delete). Diğer tüm modüller (
 
 ## Yapılacaklar
 
-- [x] `GET /daireler` — tüm daireleri listele
-- [ ] `GET /daireler/:id` — tekil daire görüntüleme
-- [ ] `POST /daireler` — yeni daire oluşturma (sadece admin)
-- [ ] `PATCH /daireler/:id` — daire güncelleme (sadece admin)
-- [ ] `DELETE /daireler/:id` — daire silme (sadece admin, `ON DELETE CASCADE` ile bağlı aidat/talep/kullanıcı etkisini hatırla)
-- [ ] Validasyon: `daire_no` boş olamaz, `kat` ve `metrekare` mantıklı aralıkta olmalı
+- [x] `GET /daireler` — tüm daireleri listele (herkese açık)
+- [x] `GET /daireler/:id` — tekil daire görüntüleme (herkese açık)
+- [x] `POST /daireler` — yeni daire oluşturma (sadece admin, `router.Group` ile korunuyor)
+- [x] `PATCH /daireler/:id` — kısmi güncelleme (sadece admin) — pointer alanlarla "gönderilmeyen alana dokunma" mantığı
+- [x] `DELETE /daireler/:id` — daire silme (sadece admin) — `ON DELETE CASCADE` gerçek, test edilirken buna dikkat edildi (sadece testte oluşturulan geçici daire silindi, gerçek 3 daireye dokunulmadı)
+- [x] Validasyon: `daireNo` zorunlu + max 10 karakter, `kat` zorunlu (pointer ile — `kat: 0` zemin kat olarak doğru kabul ediliyor), `metrekare` opsiyonel + min 1
 
 ## Notlar / Kararlar
 
-- Şu an yetkilendirme olmadığı için `/daireler` herkese açık — 02 numaralı modül bitince buraya admin-only middleware eklenecek.
+- `/daireler` ve `/daireler/:id` (GET) herkese açık bırakıldı — okuma işlemi risk taşımıyor. Yazma işlemleri (`POST`/`PATCH`/`DELETE`) `router.Group("/daireler", AuthRequired, RequireRole("yonetici"))` ile korunuyor.
+- **Bilinen bir şema eksikliği (bilerek dokunulmadı):** `daireler.daire_no` üzerinde `UNIQUE` constraint yok — teorik olarak iki daire aynı `daire_no`'ya sahip olabilir. Mevcut şemaya sadık kalma kararımız gereği şimdilik değiştirilmedi, ileride gerekirse ayrı bir migration ile eklenebilir.
+- Test sırasında geçici `test_admin` kullanıcısı ve geçici bir test dairesi oluşturulup temizlendi.

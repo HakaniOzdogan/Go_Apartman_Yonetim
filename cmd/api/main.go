@@ -33,6 +33,10 @@ func main() {
 	authService := services.NewAuthService(kullaniciRepository, cfg.JWTSecret)
 	authHandler := handlers.NewAuthHandler(authService)
 
+	aidatRepository := repository.NewAidatRepository(db)
+	aidatService := services.NewAidatService(aidatRepository, daireRepository, kullaniciRepository)
+	aidatHandler := handlers.NewAidatHandler(aidatService)
+
 	gin.SetMode(cfg.GinMode)
 
 	router := gin.Default()
@@ -46,7 +50,25 @@ func main() {
 
 	router.POST("/login", authHandler.Login)
 	router.GET("/me", middleware.AuthRequired(cfg.JWTSecret), authHandler.Me)
+
 	router.GET("/daireler", daireHandler.ListDaireler)
+	router.GET("/daireler/:id", daireHandler.GetDaire)
+
+	daireYonetimi := router.Group("/daireler", middleware.AuthRequired(cfg.JWTSecret), middleware.RequireRole("yonetici"))
+	{
+		daireYonetimi.POST("", daireHandler.CreateDaire)
+		daireYonetimi.PATCH("/:id", daireHandler.UpdateDaire)
+		daireYonetimi.DELETE("/:id", daireHandler.DeleteDaire)
+	}
+
+	router.GET("/aidatlar", middleware.AuthRequired(cfg.JWTSecret), aidatHandler.ListAidatlar)
+
+	aidatYonetimi := router.Group("/aidatlar", middleware.AuthRequired(cfg.JWTSecret), middleware.RequireRole("yonetici"))
+	{
+		aidatYonetimi.POST("", aidatHandler.CreateAidat)
+		aidatYonetimi.POST("/topluca", aidatHandler.CreateAidatToplu)
+		aidatYonetimi.PATCH("/:id", aidatHandler.UpdateOdemeDurumu)
+	}
 
 	router.Run(":8080")
 }
