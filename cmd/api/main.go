@@ -37,6 +37,15 @@ func main() {
 	aidatService := services.NewAidatService(aidatRepository, daireRepository, kullaniciRepository)
 	aidatHandler := handlers.NewAidatHandler(aidatService)
 
+	talepRepository := repository.NewTalepRepository(db)
+	talepYorumuRepository := repository.NewTalepYorumuRepository(db)
+	talepService := services.NewTalepService(talepRepository, talepYorumuRepository, kullaniciRepository)
+	talepHandler := handlers.NewTalepHandler(talepService)
+
+	duyuruRepository := repository.NewDuyuruRepository(db)
+	duyuruService := services.NewDuyuruService(duyuruRepository)
+	duyuruHandler := handlers.NewDuyuruHandler(duyuruService)
+
 	gin.SetMode(cfg.GinMode)
 
 	router := gin.Default()
@@ -68,6 +77,27 @@ func main() {
 		aidatYonetimi.POST("", aidatHandler.CreateAidat)
 		aidatYonetimi.POST("/topluca", aidatHandler.CreateAidatToplu)
 		aidatYonetimi.PATCH("/:id", aidatHandler.UpdateOdemeDurumu)
+	}
+
+	talepler := router.Group("/talepler", middleware.AuthRequired(cfg.JWTSecret))
+	{
+		talepler.GET("", talepHandler.ListTalepler)
+		talepler.GET("/:id", talepHandler.GetTalep)
+		talepler.POST("", talepHandler.CreateTalep)
+		talepler.POST("/:id/yorumlar", talepHandler.CreateYorum)
+	}
+
+	talepYonetimi := router.Group("/talepler", middleware.AuthRequired(cfg.JWTSecret), middleware.RequireRole("yonetici"))
+	{
+		talepYonetimi.PATCH("/:id", talepHandler.UpdateDurum)
+	}
+
+	router.GET("/duyurular", duyuruHandler.ListDuyurular)
+
+	duyuruYonetimi := router.Group("/duyurular", middleware.AuthRequired(cfg.JWTSecret), middleware.RequireRole("yonetici"))
+	{
+		duyuruYonetimi.POST("", duyuruHandler.CreateDuyuru)
+		duyuruYonetimi.DELETE("/:id", duyuruHandler.DeleteDuyuru)
 	}
 
 	router.Run(":8080")

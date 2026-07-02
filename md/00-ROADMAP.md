@@ -12,8 +12,8 @@ Durum sembolleri: `☐ Yapılacak` / `🔄 Devam ediyor` / `✅ Tamamlandı`
 | 2 | Auth & Kullanıcı Yönetimi | 🔄 Devam ediyor (kod bitti, 1 karar açık) | 1 | [02-auth-kullanici.md](02-auth-kullanici.md) |
 | 3 | Daire Yönetimi | ✅ Tamamlandı | 2 | [03-daire-yonetimi.md](03-daire-yonetimi.md) |
 | 4 | Aidat Sistemi | ✅ Tamamlandı | 2, 3 | [04-aidat-sistemi.md](04-aidat-sistemi.md) |
-| 5 | Talep Sistemi | ☐ Yapılacak | 2, 3 | [05-talep-sistemi.md](05-talep-sistemi.md) |
-| 6 | Duyuru Sistemi | ☐ Yapılacak | 2 | [06-duyuru-sistemi.md](06-duyuru-sistemi.md) |
+| 5 | Talep Sistemi | ✅ Tamamlandı | 2, 3 | [05-talep-sistemi.md](05-talep-sistemi.md) |
+| 6 | Duyuru Sistemi | ✅ Tamamlandı | 2 | [06-duyuru-sistemi.md](06-duyuru-sistemi.md) |
 | 7 | WhatsApp Entegrasyonu | ☐ Yapılacak | 4, 5 | [07-whatsapp-entegrasyonu.md](07-whatsapp-entegrasyonu.md) |
 | 8 | Ödeme/Dekont Eşleştirme | ☐ Yapılacak | 4, 7 | [08-odeme-eslestirme.md](08-odeme-eslestirme.md) |
 | 9 | Frontend (Vue) | ☐ Yapılacak | 1, 2, 3 | [09-frontend-vue.md](09-frontend-vue.md) |
