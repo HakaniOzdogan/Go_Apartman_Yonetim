@@ -16,6 +16,7 @@ type Config struct {
 	DBName     string
 	DBSSLMode  string
 	GinMode    string
+	JWTSecret  string
 }
 
 func Load() Config {
@@ -31,6 +32,7 @@ func Load() Config {
 		DBName:     os.Getenv("DB_NAME"),
 		DBSSLMode:  os.Getenv("DB_SSLMODE"),
 		GinMode:    getEnvOrDefault("GIN_MODE", "debug"),
+		JWTSecret:  os.Getenv("JWT_SECRET"),
 	}
 }
 

@@ -6,6 +6,7 @@ import (
 	"apartman-yonetim/internal/config"
 	"apartman-yonetim/internal/database"
 	"apartman-yonetim/internal/handlers"
+	"apartman-yonetim/internal/middleware"
 	"apartman-yonetim/internal/repository"
 	"apartman-yonetim/internal/services"
 
@@ -28,6 +29,10 @@ func main() {
 	daireService := services.NewDaireService(daireRepository)
 	daireHandler := handlers.NewDaireHandler(daireService)
 
+	kullaniciRepository := repository.NewKullaniciRepository(db)
+	authService := services.NewAuthService(kullaniciRepository, cfg.JWTSecret)
+	authHandler := handlers.NewAuthHandler(authService)
+
 	gin.SetMode(cfg.GinMode)
 
 	router := gin.Default()
@@ -39,6 +44,8 @@ func main() {
 		})
 	})
 
+	router.POST("/login", authHandler.Login)
+	router.GET("/me", middleware.AuthRequired(cfg.JWTSecret), authHandler.Me)
 	router.GET("/daireler", daireHandler.ListDaireler)
 
 	router.Run(":8080")
